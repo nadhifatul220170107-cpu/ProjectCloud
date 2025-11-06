@@ -1,0 +1,33 @@
+Konfigurasi Keamanan Kode Captcha
+
+Langkah 1: Daftar reCaptcha di Google
+  Buka situs https://www.google.com/recaptcha/admin
+  Login dengan akun Google kamu.
+  Klik + Create atau Buat.
+  Label: LoginSecureLocal
+  reCAPTCHA type: pilih reCAPTCHA v2 → “I’m not a robot” Checkbox
+  Domain: tulis localhost
+  Setelah selesai, kamu akan mendapatkan dua kunci yaitu Site Key dan Secret Key
+  Catat dua kunci ini (akan dipakai di login.php & register.php)
+
+Langkah 2: Tambahkan re Captcha ke Form Login & Register
+  Form Login
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <div class="g-recaptcha" data-sitekey="YOUR_SITE_KEY"></div>
+    $secretKey = "YOUR_SECRET_KEY";
+    $verify = file_get_contents("https://www.google.com/recaptcha/api/siteverify?secret={$secretKey}&response= {$captcha}");
+    $response = json_decode($verify);
+  Form Register
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <div class="g-recaptcha" data-sitekey="YOUR_SITE_KEY"></div>
+    $secretKey = "YOUR_SECRET_KEY";
+    $verify = file_get_contents("https://www.google.com/recaptcha/api/siteverify?secret={$secretKey}&response={$captcha}");
+    $response = json_decode($verify);
+
+Langkah 3: Jalankan http://localhost/....
+  Sekarang di bawah form akan muncul kotak: “Saya bukan robot”
+  Jika tidak dicentang → login/register akan gagal.
+  Jika dicentang dan valid → proses login atau register berjalan seperti biasa.
+
